@@ -1,5 +1,6 @@
 import { useNavigate, useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs'
+import MoviePosterImage from '../components/MoviePosterImage'
 import useJsonArray from '../hooks/useJsonArray'
 
 function MovieDetails() {
@@ -44,7 +45,7 @@ function MovieDetails() {
         ]} />
         <article className="movie-details-card">
           <div className="movie-details-poster">
-            <img src={movie.image} alt={movie.title} onError={(event) => { event.currentTarget.src = 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80' }} />
+            <MoviePosterImage src={movie.image} alt={movie.title} />
             <span className="movie-rating-badge">★ {movie.rating}</span>
           </div>
           <div className="movie-details-info">

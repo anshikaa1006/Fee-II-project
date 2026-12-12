@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs'
+import MoviePosterImage from '../components/MoviePosterImage'
 import useJsonArray from '../hooks/useJsonArray'
 
 function Movies() {
@@ -110,7 +111,7 @@ function Movies() {
             <article className="movie-card" key={movie.id}>
               <Link className="movie-poster" to={`/movie/${movie.id}`}>
                 <span className="movie-poster-shadow" />
-                <img src={movie.image} alt={movie.title} onError={(event) => { event.currentTarget.src = 'https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80' }} />
+                <MoviePosterImage src={movie.image} alt={movie.title} />
                 <span className="movie-rating-badge">★ {movie.rating}</span>
               </Link>
               <div className="movie-card-content">

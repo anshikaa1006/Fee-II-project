@@ -388,6 +388,31 @@
   transition: transform var(--transition), filter var(--transition);
 }
 
+.movie-image-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  background: radial-gradient(circle at 35% 30%, rgba(236, 72, 153, 0.32), transparent 35%), linear-gradient(135deg, #24103b, #38165e 55%, #5b1d67);
+  color: var(--text);
+  text-align: center;
+}
+
+.movie-image-fallback span {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: 800;
+}
+
+.movie-image-fallback small {
+  color: #e9d5ff;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+}
+
 .movie-card:hover .movie-poster img {
   transform: scale(1.08);
   filter: saturate(1.2) contrast(1.04);
@@ -459,7 +484,7 @@
 
 .movie-details-button,
 .movie-book-button {
-  min-height: 38px;
+  min-height: 44px;
   padding: 0.6rem 0.8rem;
   font-size: 0.74rem;
   white-space: nowrap;
@@ -656,6 +681,7 @@
 
 .movie-seat-map-panel,
 .movie-seat-summary-panel {
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--card);
@@ -724,18 +750,20 @@
   grid-template-columns: repeat(8, minmax(42px, 1fr));
   gap: 0.5rem;
   width: 100%;
+  min-width: 0;
   max-width: 640px;
   margin: 1.8rem auto 0;
+  overflow-x: auto;
 }
 
 .movie-seat {
-  min-width: 38px;
-  height: 38px;
+  min-width: 44px;
+  min-height: 44px;
   border-radius: 8px 8px 4px 4px;
   border: 1px solid rgba(255,255,255,0.22);
   background: rgba(255,255,255,0.08);
   color: var(--text);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   transition: transform var(--transition), box-shadow var(--transition), color var(--transition), background var(--transition), border-color var(--transition);
 }
 
@@ -943,14 +971,13 @@
   }
 
   .movie-seat-map {
-    grid-template-columns: repeat(8, minmax(30px, 1fr));
+    grid-template-columns: repeat(8, minmax(44px, 1fr));
     gap: 0.38rem;
   }
 
   .movie-seat {
-    min-width: 30px;
-    height: 34px;
-    font-size: 0.62rem;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .movie-details-actions > button {
