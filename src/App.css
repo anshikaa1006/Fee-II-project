@@ -4099,3 +4099,36 @@
     width: min(100% - 28px, 1180px);
   }
 }
+
+.route-loading,
+.route-error {
+  display: flex;
+  min-height: min(60vh, 36rem);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}
+
+.route-loading {
+  color: var(--muted);
+}
+
+.route-loading-indicator {
+  width: 2rem;
+  height: 2rem;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+}
+
+.route-error h1,
+.route-error p {
+  margin: 0;
+}
+
+.route-error p {
+  color: var(--muted);
+}

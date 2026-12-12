@@ -1,38 +1,43 @@
-
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { lazy } from 'react'
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
+import RouteErrorBoundary from './components/RouteErrorBoundary'
+import RouteSuspense from './components/RouteSuspense'
 import { AuthProvider } from './context/AuthContext'
-import Concerts from './pages/Concerts'
-import ConcertDetails from './pages/ConcertDetails'
 import Home from './pages/Home'
-import BookingSummary from './pages/BookingSummary'
-import Confirmation from './pages/Confirmation'
-import Login from './pages/Login'
-import Payment from './pages/Payment'
-import MyTickets from './pages/MyTickets'
 import RoutePlaceholder from './pages/RoutePlaceholder'
-import SeatSelection from './pages/SeatSelection'
-import Movies from './pages/Movies'
-import MovieDetails from './pages/MovieDetails'
-import MovieSeatSelection from './pages/MovieSeatSelection'
-import MovieBookingSummary from './pages/MovieBookingSummary'
-import Comedy from './pages/Comedy'
-import ComedyBookingSummary from './pages/ComedyBookingSummary'
-import ComedyDetails from './pages/ComedyDetails'
-import ComedySeatSelection from './pages/ComedySeatSelection'
-import NotFound from './pages/NotFound'
 import './App.css'
 import './movies.css'
 import './comedy.css'
 
-function App() {
+const Concerts = lazy(() => import('./pages/Concerts'))
+const ConcertDetails = lazy(() => import('./pages/ConcertDetails'))
+const BookingSummary = lazy(() => import('./pages/BookingSummary'))
+const Confirmation = lazy(() => import('./pages/Confirmation'))
+const Login = lazy(() => import('./pages/Login'))
+const Payment = lazy(() => import('./pages/Payment'))
+const MyTickets = lazy(() => import('./pages/MyTickets'))
+const SeatSelection = lazy(() => import('./pages/SeatSelection'))
+const Movies = lazy(() => import('./pages/Movies'))
+const MovieDetails = lazy(() => import('./pages/MovieDetails'))
+const MovieSeatSelection = lazy(() => import('./pages/MovieSeatSelection'))
+const MovieBookingSummary = lazy(() => import('./pages/MovieBookingSummary'))
+const Comedy = lazy(() => import('./pages/Comedy'))
+const ComedyBookingSummary = lazy(() => import('./pages/ComedyBookingSummary'))
+const ComedyDetails = lazy(() => import('./pages/ComedyDetails'))
+const ComedySeatSelection = lazy(() => import('./pages/ComedySeatSelection'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+
+function AppRoutes() {
+  const { pathname } = useLocation()
+
   return (
-    <BrowserRouter>
-      <AuthProvider>
-        <div className="app-shell">
-          <Navbar />
-          <main className="app-main">
+    <div className="app-shell">
+      <Navbar />
+      <main className="app-main">
+        <RouteErrorBoundary key={pathname}>
+          <RouteSuspense>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/movies" element={<Movies />} />
@@ -59,9 +64,19 @@ function App() {
 
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </main>
-          <Footer />
-        </div>
+          </RouteSuspense>
+        </RouteErrorBoundary>
+      </main>
+      <Footer />
+    </div>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <AppRoutes />
       </AuthProvider>
     </BrowserRouter>
   )

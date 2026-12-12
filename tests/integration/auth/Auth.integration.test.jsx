@@ -16,6 +16,7 @@ describe('authentication integration', () => {
     const user = userEvent.setup()
     renderAppAt('/login')
 
+    await screen.findByRole('button', { name: /Login/ })
     await user.click(screen.getByRole('button', { name: /Login/ }))
     expect(screen.getByRole('alert')).toHaveTextContent('Please correct the highlighted fields.')
     expect(screen.getByText('Please enter your name.')).toBeInTheDocument()

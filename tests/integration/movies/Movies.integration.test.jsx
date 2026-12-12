@@ -54,7 +54,7 @@ describe('movie booking journey', () => {
       '/movies.json': () => new Promise(() => {}),
     })
     renderAppAt('/movies')
-    expect(screen.getByRole('heading', { name: 'Loading Movies...' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Loading Movies...' })).toBeInTheDocument()
     expect(pendingFetch).toHaveBeenCalledWith('/movies.json', expect.any(Object))
 
     cleanup()
