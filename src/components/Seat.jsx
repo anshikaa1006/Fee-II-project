@@ -1,3 +1,5 @@
+import { memo } from 'react'
+
 function Seat({ seatId, status, onClick }) {
   const isBooked = status === 'booked'
 
@@ -15,4 +17,4 @@ function Seat({ seatId, status, onClick }) {
   )
 }
 
-export default Seat
+export default memo(Seat)

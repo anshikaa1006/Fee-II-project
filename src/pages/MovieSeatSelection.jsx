@@ -1,6 +1,7 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs'
+import MovieSeat from '../components/MovieSeat'
 import useJsonArray from '../hooks/useJsonArray'
 
 const seatRows = ['A', 'B', 'C', 'D', 'E']
@@ -21,7 +22,7 @@ function MovieSeatSelection() {
     seatRows.flatMap((row) => Array.from({ length: seatsPerRow }, (_, index) => `${row}${index + 1}`))
   ), [])
 
-  const handleSeatClick = (seatId) => {
+  const handleSeatClick = useCallback((seatId) => {
     if (bookedSeats.includes(seatId)) return
 
     setLimitMessage('')
@@ -37,7 +38,7 @@ function MovieSeatSelection() {
 
       return [...currentSeats, seatId]
     })
-  }
+  }, [])
 
   const getSeatStatus = (seatId) => {
     if (bookedSeats.includes(seatId)) return 'booked'
@@ -106,7 +107,7 @@ function MovieSeatSelection() {
             <div className="movie-screen"><span>SCREEN</span></div>
             <div className="movie-seat-map" aria-label="Movie seat map">
               {allSeats.map((seatId) => (
-                <button key={seatId} type="button" className={`movie-seat movie-seat-${getSeatStatus(seatId)}`} onClick={() => handleSeatClick(seatId)} disabled={getSeatStatus(seatId) === 'booked'} aria-label={`${seatId}, ${getSeatStatus(seatId)} seat`} aria-pressed={getSeatStatus(seatId) === 'selected'}>{seatId}</button>
+                <MovieSeat key={seatId} seatId={seatId} status={getSeatStatus(seatId)} onClick={handleSeatClick} />
               ))}
             </div>
             <div className="movie-seat-legend">

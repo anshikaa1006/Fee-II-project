@@ -46,4 +46,20 @@ describe('ConcertCard', () => {
     )
     expect(screen.getByText('75 seats left')).not.toHaveClass('is-low')
   })
+
+  test('updates when concert data changes', () => {
+    const { rerender } = render(
+      <MemoryRouter>
+        <ConcertCard concert={concert} />
+      </MemoryRouter>,
+    )
+
+    rerender(
+      <MemoryRouter>
+        <ConcertCard concert={{ ...concert, availableSeats: 75 }} />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByText('75 seats left')).toBeInTheDocument()
+  })
 })

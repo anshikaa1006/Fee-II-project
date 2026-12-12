@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs'
 import useJsonArray from '../hooks/useJsonArray'
@@ -55,7 +55,7 @@ function SeatSelection() {
     [isComedyRoute]
   )
 
-  const handleSeatClick = (seatId) => {
+  const handleSeatClick = useCallback((seatId) => {
     if (bookedSeats.includes(seatId)) return
 
     setLimitMessage('')
@@ -74,7 +74,7 @@ function SeatSelection() {
 
       return [...currentSeats, seatId]
     })
-  }
+  }, [bookedSeats])
 
   const getSeatStatus = (seatId) => {
     if (bookedSeats.includes(seatId)) return 'booked'

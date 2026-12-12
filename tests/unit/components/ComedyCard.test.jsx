@@ -52,4 +52,20 @@ describe('ComedyCard', () => {
     expect(screen.getByText('COMEDY')).toBeInTheDocument()
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })
+
+  test('updates when show data changes', () => {
+    const { rerender } = render(
+      <MemoryRouter>
+        <ComedyCard show={show} />
+      </MemoryRouter>,
+    )
+
+    rerender(
+      <MemoryRouter>
+        <ComedyCard show={{ ...show, price: 799 }} />
+      </MemoryRouter>,
+    )
+
+    expect(screen.getByText('₹799')).toBeInTheDocument()
+  })
 })

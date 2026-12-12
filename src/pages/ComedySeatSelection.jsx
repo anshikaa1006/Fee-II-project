@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs'
 import useJsonArray from '../hooks/useJsonArray'
@@ -22,7 +22,7 @@ function ComedySeatSelection() {
     seatRows.flatMap((row) => Array.from({ length: seatsPerRow }, (_, index) => `${row}${index + 1}`))
   ), [])
 
-  const handleSeatClick = (seatId) => {
+  const handleSeatClick = useCallback((seatId) => {
     if (bookedSeats.includes(seatId)) return
 
     setLimitMessage('')
@@ -38,7 +38,7 @@ function ComedySeatSelection() {
 
       return [...currentSeats, seatId]
     })
-  }
+  }, [])
 
   const getSeatStatus = (seatId) => {
     if (bookedSeats.includes(seatId)) return 'booked'

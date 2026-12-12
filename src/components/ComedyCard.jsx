@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
 function ComedyCard({ show }) {
@@ -58,4 +58,4 @@ function ComedyCard({ show }) {
   )
 }
 
-export default ComedyCard
+export default memo(ComedyCard)

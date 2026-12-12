@@ -27,4 +27,18 @@ describe('Seat', () => {
 
     expect(screen.getByRole('button', { name: 'C3, booked seat' })).toBeDisabled()
   })
+
+  test('updates the rendered state when its status prop changes', () => {
+    const onClick = jest.fn()
+    const { rerender } = render(
+      <Seat seatId="A1" status="available" onClick={onClick} />,
+    )
+
+    rerender(<Seat seatId="A1" status="selected" onClick={onClick} />)
+
+    expect(screen.getByRole('button', { name: 'A1, selected seat' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+  })
 })
