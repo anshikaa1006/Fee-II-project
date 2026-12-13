@@ -1,19 +1,47 @@
-# Environment and deployment
+# Vercel deployment
 
-## Application configuration
+## Current deployment
 
-The current frontend requires no environment variables. Event data is fetched from the static `public/movies.json`, `public/concerts.json`, and `public/comedy.json` files; images and icons are also served from `public/`. No `.env.example` is needed until a real public configuration value is introduced.
+| Setting | Value |
+| --- | --- |
+| Platform | Vercel |
+| Plan | Hobby |
+| Project | `vibe-pe-iii` |
+| Deployment method | Vercel CLI |
+| Deployment status | Ready |
+| Automatic Git deployment | Disabled |
+| Live URL | [https://vibe-pe-iii.vercel.app](https://vibe-pe-iii.vercel.app) |
+| Hosted Node.js version | 26.x |
+| Recommended reproducible local Node.js version | 22.x (22.12 or later) |
+| Required environment variables | None |
 
-Vite's `VITE_` variables are included in browser code and must never contain private keys, passwords, or other secrets. Future API integrations should use only genuinely public configuration in the frontend and keep credentials on a trusted server.
+The hosted Node.js version is recorded as deployment information. This documentation does not change it or trigger a deployment.
 
-## Development and production
+## Build and routing configuration
 
-- `npm run dev` starts Vite's development server with hot module replacement and serves files from `public/` at the site root.
-- `npm run build` creates the optimized static site in `dist/`.
-- `npm run preview` serves the production build locally for smoke testing.
+[vercel.json](./vercel.json) configures Vercel to:
 
-The production build uses the same root-relative JSON and asset paths. It needs no backend or database.
+- Detect the Vite framework.
+- Build with `npm run build`.
+- Publish the generated `dist/` directory.
+- Rewrite all application paths to `/index.html` so the React single-page application can resolve direct nested-route visits and refreshes.
 
-## Vercel
+No environment variables are required. The application loads event catalogs from static JSON files in `public/`.
 
-`vercel.json` selects Vite, builds with `npm run build`, publishes `dist/`, and rewrites SPA routes to `index.html` so direct React Router URLs and refreshes work. No Vercel environment variables are currently required. Use Node.js 22.x (22.12 or later) to satisfy the installed Vite version.
+## Manual redeployment
+
+Automatic Git deployments are disabled. To deploy a new version, run the Vercel CLI manually from the repository root after reviewing the target project and confirming that the production deployment is intended:
+
+```bash
+npm ci
+npm run lint
+npm test -- --runInBand
+npm run build
+vercel login
+vercel link --project vibe-pe-iii
+vercel --prod
+```
+
+If the Vercel CLI is not installed, install it using the documented Vercel CLI installation process before running the commands above. Confirm the linked account and project before deployment; `vercel --prod` publishes to production.
+
+The local Vite recommendation is Node.js 22.x (22.12 or later) for reproducible builds. The hosted deployment is currently on Node.js 26.x; changing that hosted runtime is outside the scope of this guide.
