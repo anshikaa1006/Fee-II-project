@@ -21,10 +21,12 @@ import Comedy from './pages/Comedy'
 import ComedyBookingSummary from './pages/ComedyBookingSummary'
 import ComedyDetails from './pages/ComedyDetails'
 import ComedySeatSelection from './pages/ComedySeatSelection'
+import Discover from './pages/Discover'
 import NotFound from './pages/NotFound'
 import './App.css'
 import './movies.css'
 import './comedy.css'
+import './discover.css'
 
 function App() {
   return (
@@ -49,6 +51,8 @@ function App() {
               <Route path="/comedy/:id" element={<ComedyDetails />} />
               <Route path="/comedy-seats/:id" element={<ComedySeatSelection />} />
               <Route path="/comedy-booking-summary" element={<ComedyBookingSummary />} />
+
+              <Route path="/discover" element={<Discover />} />
 
               <Route path="/seats/:id" element={<SeatSelection />} />
               <Route path="/booking-summary" element={<BookingSummary />} />

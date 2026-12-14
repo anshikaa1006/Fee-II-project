@@ -7,6 +7,7 @@ const navigationLinks = [
   { label: 'Movies', to: '/movies' },
   { label: 'Concerts', to: '/concerts' },
   { label: 'Comedy', to: '/comedy' },
+  { label: 'Discover', to: '/discover' },
   { label: 'My Tickets', to: '/my-tickets' },
   { label: 'Login', to: '/login' },
 ]

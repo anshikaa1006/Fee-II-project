@@ -1,16 +1,118 @@
-# React + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# VIBE - Event Ticket Booking System
 
-Currently, two official plugins are available:
+VIBE is a React-based event ticket booking application developed
+as part of our Front End Engineering-II college project.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Users can explore movies, concerts and comedy shows, select seats,
+book tickets and view their bookings.
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- HTML
+- CSS
+- JavaScript
+- React
+- Vite
+- React Router
+- Context API
+- LocalStorage
+- TMDB API
+- SerpApi
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Movies, Concerts and Comedy sections
+- Event details
+- Seat selection
+- Booking summary
+- Simulated payment and booking confirmation
+- My Tickets
+- User authentication
+- Discover Events section
+- REST API integration
+- Loading, success, empty and error states
+- Retry functionality
+- Infinite scrolling for movies
+
+## REST API Integration
+
+The Discover section uses two external APIs:
+
+- TMDB API for movie information.
+- SerpApi Google Events API for concerts and comedy events.
+
+The useDiscoverEvents custom hook manages API data, loading,
+errors, category switching, retry and pagination.
+
+## Project Setup
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure environment variables
+
+Copy `.env.example` to `.env` in the project root.
+
+Add valid API keys:
+
+```env
+TMDB_API_KEY=
+SERPAPI_API_KEY=
+```
+
+Keep actual API keys in `.env`.
+
+Do not commit or publicly share this file.
+
+### 3. Run the project
+
+```bash
+npm run dev
+```
+
+Open the localhost URL displayed in the terminal.
+
+### 4. Check code quality
+
+```bash
+npm run lint
+```
+
+### 5. Build the project
+
+```bash
+npm run build
+```
+
+## API Configuration
+
+TMDB requests use Vite's `/tmdb-api` development proxy.
+
+SerpApi requests use Vite's `/serp-api` development proxy.
+
+API keys are added on the server side of the development proxy
+and are not included in the browser code.
+
+The API utility files are:
+
+- `src/utils/tmdbApi.js`
+- `src/utils/serpApi.js`
+
+The reusable API-fetching hook is:
+
+- `src/hooks/useDiscoverEvents.js`
+
+## Important Notes
+
+- Restart the development server after changing `.env`.
+- API results depend on network connectivity and valid API keys.
+- SerpApi requests are subject to API usage limits.
+- Infinite scrolling is supported for TMDB movies.
+- Discover events currently provide event information only.
+- Existing bookings use VIBE's local demonstration catalogue.
+- Production API access requires server-side proxy configuration
+  on the hosting platform.
