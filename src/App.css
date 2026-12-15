@@ -4099,3 +4099,174 @@
     width: min(100% - 28px, 1180px);
   }
 }
+
+
+
+
+/* Ticket Management */
+
+.ticket-tabs {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.ticket-tabs button {
+  padding: 0.85rem 1.2rem;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.ticket-tabs button:hover {
+  color: var(--text);
+}
+
+.ticket-tabs button.active {
+  border-bottom-color: #d946ef;
+  color: #f0abfc;
+}
+
+.managed-ticket {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.cancel-ticket-button {
+  justify-self: end;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  border-radius: 999px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.cancel-ticket-button:hover {
+  background: rgba(239, 68, 68, 0.24);
+  border-color: #f87171;
+}
+
+.cancel-modal-overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+}
+
+.cancel-modal {
+  width: min(100%, 440px);
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-large);
+  background: #171222;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5);
+}
+
+.cancel-modal h2 {
+  margin: 0 0 1rem;
+  font-size: 1.8rem;
+}
+
+.cancel-modal p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.cancel-modal p strong {
+  color: var(--text);
+}
+
+.cancel-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.8rem;
+}
+
+.ticket-toast {
+  position: fixed;
+  z-index: 120;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  padding: 1rem 1.4rem;
+  border: 1px solid rgba(134, 239, 172, 0.35);
+  border-radius: var(--radius-small);
+  background: #14251d;
+  color: #86efac;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  animation: confirmation-pop 0.3s ease both;
+}
+
+@media (max-width: 520px) {
+  .ticket-tabs {
+    gap: 0.2rem;
+  }
+
+  .ticket-tabs button {
+    flex: 1;
+    padding: 0.8rem 0.4rem;
+    font-size: 0.82rem;
+  }
+
+  .cancel-modal-actions {
+    flex-direction: column;
+  }
+
+  .cancel-modal-actions button {
+    width: 100%;
+  }
+
+  .ticket-toast {
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    text-align: center;
+  }
+}
+
+/* Global Toast Notifications */
+
+.global-toast {
+  position: fixed;
+  z-index: 200;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  padding: 1rem 1.4rem;
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+  animation: confirmation-pop 0.3s ease both;
+}
+
+.global-toast-success {
+  background: #14251d;
+  color: #86efac;
+  border: 1px solid rgba(134, 239, 172, 0.35);
+}
+
+.global-toast-error {
+  background: #2b1717;
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.35);
+}
+
+@media (max-width: 520px) {
+  .global-toast {
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    text-align: center;
+  }
+}

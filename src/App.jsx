@@ -27,11 +27,15 @@ import './App.css'
 import './movies.css'
 import './comedy.css'
 import './discover.css'
+import Profile from './pages/Profile'
+import Register from './pages/Register'
+import { ToastProvider } from './context/ToastContext'
 
 function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+  <ToastProvider>
         <div className="app-shell">
           <Navbar />
           <main className="app-main">
@@ -60,13 +64,16 @@ function App() {
               <Route path="/confirmation" element={<Confirmation />} />
               <Route path="/my-tickets" element={<MyTickets />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/profile" element={<Profile />} />
 
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
           <Footer />
         </div>
-      </AuthProvider>
+       </ToastProvider>
+</AuthProvider>
     </BrowserRouter>
   )
 }

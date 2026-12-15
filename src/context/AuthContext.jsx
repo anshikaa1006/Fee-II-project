@@ -1,3 +1,4 @@
+
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 
@@ -37,6 +38,20 @@ export function AuthProvider({ children }) {
     window.dispatchEvent(new Event('vibe-auth-change'))
   }
 
+  const updateProfile = (updatedDetails) => {
+    if (!user) return
+
+    const updatedUser = {
+      ...user,
+      ...updatedDetails,
+      isLoggedIn: true,
+    }
+
+    localStorage.setItem('vibeUser', JSON.stringify(updatedUser))
+    setUser(updatedUser)
+    window.dispatchEvent(new Event('vibe-auth-change'))
+  }
+
   const logout = () => {
     localStorage.removeItem('vibeUser')
     setUser(null)
@@ -49,6 +64,7 @@ export function AuthProvider({ children }) {
       isAuthenticated: Boolean(user?.isLoggedIn),
       login,
       logout,
+      updateProfile,
     }),
     [user],
   )

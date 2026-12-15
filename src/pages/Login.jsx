@@ -1,6 +1,6 @@
 
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import Breadcrumbs from '../components/Breadcrumbs'
 import FormField from '../components/FormField'
 import { useAuth } from '../context/AuthContext'
@@ -149,9 +149,13 @@ function Login() {
         </button>
 
         <p className="login-note">
-          Demo login for the VIBE frontend project. No credentials
-          are sent anywhere.
-        </p>
+  Don't have an account? <Link to="/register">Register here</Link>
+</p>
+
+<p className="login-note">
+  Demo login for the VIBE frontend project. No credentials
+  are sent anywhere.
+</p>
       </section>
     </div>
   )

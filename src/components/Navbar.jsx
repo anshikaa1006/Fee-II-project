@@ -10,6 +10,7 @@ const navigationLinks = [
   { label: 'Discover', to: '/discover' },
   { label: 'My Tickets', to: '/my-tickets' },
   { label: 'Login', to: '/login' },
+  { label: 'Register', to: '/register' },
 ]
 
 function Navbar() {
@@ -45,7 +46,9 @@ function Navbar() {
         </button>
 
         <nav id="primary-navigation" className={`primary-navigation ${isMenuOpen ? 'is-open' : ''}`}>
-          {navigationLinks.filter((link) => !(isAuthenticated && link.to === '/login')).map((link) => (
+          {navigationLinks
+  .filter((link) => !(isAuthenticated && ['/login', '/register'].includes(link.to)))
+  .map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
@@ -56,7 +59,11 @@ function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          {user && <span className="nav-greeting">Hi, {user.name}</span>}
+          {isAuthenticated && (
+  <Link to="/profile" className="nav-greeting" onClick={closeMenu}>
+    My Profile
+  </Link>
+)}
           {isAuthenticated && <button type="button" className="nav-logout" onClick={handleLogout}>Logout</button>}
         </nav>
       </div>
